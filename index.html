@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Chocolate Day 🍫</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#4e342e,#8d6e63);
+  overflow:hidden;
+  color:white;
+  text-align:center;
+}
+
+.container{
+  animation:fadeIn 2s ease-in-out;
+  max-width:600px;
+}
+
+h1{
+  font-size:2.8em;
+}
+
+p{
+  font-size:18px;
+  line-height:1.6;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  cursor:pointer;
+  background:#ffcc80;
+  color:black;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+.result{
+  margin-top:20px;
+  font-size:20px;
+  font-weight:bold;
+}
+
+/* Chocolate rain */
+.choco{
+  position:absolute;
+  top:-30px;
+  font-size:24px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+    opacity:0.9;
+  }
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy Chocolate Day 🍫</h1>
+
+  <p>
+    Chocolate is sweet, but not sweeter than your smile.  
+    Every moment with you feels warm, comforting, and beautiful…  
+    just like my favorite chocolate.  
+  </p>
+
+  <button onclick="startChocolateRain()">Open Chocolate 🎁</button>
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+function startChocolateRain(){
+
+  document.getElementById("result").innerHTML =
+  "A shower of chocolates just for you 🍫❤️";
+
+  // create many chocolates
+  for(let i=0;i<80;i++){
+    let choco = document.createElement("div");
+    choco.classList.add("choco");
+    choco.innerHTML = "🍫";
+
+    choco.style.left = Math.random()*100 + "vw";
+    choco.style.animationDuration = (Math.random()*3 + 2) + "s";
+    choco.style.fontSize = (Math.random()*20 + 20) + "px";
+
+    document.body.appendChild(choco);
+
+    setTimeout(()=>{
+      choco.remove();
+    },5000);
+  }
+}
+</script>
+
+</body>
+</html>
